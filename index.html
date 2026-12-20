@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Check current weather and 5-day forecast for any city.">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <header class="header">
+            <h1>🌤️ Weather Dashboard</h1>
+            <p>Check current weather and 5-day forecast</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <form id="search-form">
+                <label for="city-input">Enter City Name</label>
+
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="city-input"
+                        placeholder="Example: Hyderabad"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="search-btn">
+                        Search
+                    </button>
+                </div>
+            </form>
+
+            <p id="status" role="status" aria-live="polite">
+                Search for a city to check its weather.
+            </p>
+        </section>
+
+        <!-- Recent Searches -->
+        <section class="recent-section">
+            <h2>Recent Searches</h2>
+            <div id="recent-cities" class="recent-cities">
+                <p>No recent searches yet.</p>
+            </div>
+        </section>
+
+        <!-- Current Weather -->
+        <section id="current-weather" class="current-weather" hidden>
+            <h2>Current Weather</h2>
+
+            <div class="current-card">
+                <div>
+                    <h3 id="city-name"></h3>
+                    <p id="weather-description"></p>
+                </div>
+
+                <div class="temperature">
+                    <span id="weather-icon">🌤️</span>
+                    <strong id="temperature"></strong>
+                </div>
+
+                <div class="weather-details">
+                    <p>
+                        🌬️ Wind Speed:
+                        <strong id="wind-speed"></strong>
+                    </p>
+                    <p>
+                        🌡️ Feels like:
+                        <strong id="feels-like"></strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5 Day Forecast -->
+        <section id="forecast-section" hidden>
+            <h2>5-Day Weather Forecast</h2>
+
+            <div id="forecast-container" class="forecast-container">
+            </div>
+        </section>
+
+        <footer>
+            <p>Weather data provided by Open-Meteo API</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
